@@ -4,7 +4,6 @@ using UnityEngine.UI;
 
 namespace DungeonKnight
 {
-    
     public class PauseManager : MonoBehaviour
     {
         [SerializeField] GameManager game;
@@ -61,9 +60,9 @@ namespace DungeonKnight
 
         void RefreshLabels()
         {
-            if (effectsLabel != null) effectsLabel.text = $"EFFECTS: {(JuiceFx.Enabled ? "ON" : "OFF")}";
-            if (fpsLabel != null) fpsLabel.text = $"FPS: {(SaveManager.Settings.showFps ? "ON" : "OFF")}";
-            if (poolLabel != null) poolLabel.text = $"POOL: {(Pools.Enabled ? "ON" : "OFF")}";
+            if (effectsLabel != null) LocalizedText.Show(effectsLabel, JuiceFx.Enabled ? "pause.effects_on" : "pause.effects_off");
+            if (fpsLabel != null) LocalizedText.Show(fpsLabel, SaveManager.Settings.showFps ? "pause.fps_on" : "pause.fps_off");
+            if (poolLabel != null) LocalizedText.Show(poolLabel, Pools.Enabled ? "pause.pool_on" : "pause.pool_off");
         }
 
         void Update()

@@ -17,6 +17,11 @@ namespace DungeonKnight
         [SerializeField] Button autoAimButton;
         [SerializeField] Text autoAimLabel;
         [SerializeField] Button resetButton;
+        [SerializeField] Button[] languageButtons;
+        [SerializeField] string[] languageCodes = { Loc.Kazakh, Loc.Russian, Loc.English };
+        [SerializeField] Color selectedLanguageColor = new Color(1f, 0.82f, 0.3f);
+        [SerializeField] Button privacyPolicyButton;
+        [SerializeField] Button privacyOptionsButton;
         [SerializeField] Button backButton;
         [SerializeField] Text statusText;
         [SerializeField] GameObject confirmPanel;
@@ -39,6 +44,14 @@ namespace DungeonKnight
             if (screenShakeButton != null) screenShakeButton.onClick.AddListener(ToggleScreenShake);
             if (autoAimButton != null) autoAimButton.onClick.AddListener(ToggleAutoAim);
             if (resetButton != null) resetButton.onClick.AddListener(AskReset);
+            if (privacyPolicyButton != null) privacyPolicyButton.onClick.AddListener(OpenPrivacyPolicy);
+            if (privacyOptionsButton != null) privacyOptionsButton.onClick.AddListener(Ads.ShowPrivacyOptions);
+            if (languageButtons != null)
+                for (int i = 0; i < languageButtons.Length && i < languageCodes.Length; i++)
+                {
+                    string code = languageCodes[i];
+                    if (languageButtons[i] != null) languageButtons[i].onClick.AddListener(() => SelectLanguage(code));
+                }
             if (backButton != null) backButton.onClick.AddListener(Close);
             if (confirmButton != null) confirmButton.onClick.AddListener(ConfirmReset);
             if (cancelButton != null) cancelButton.onClick.AddListener(CancelReset);
@@ -69,7 +82,32 @@ namespace DungeonKnight
             Closed?.Invoke();
         }
 
-        void OnDisable() => CommitVolume();
+        void OnEnable()
+        {
+            Loc.Changed += Refresh;
+            Ads.StatusChanged += RefreshPrivacyOptions;
+        }
+
+        void OnDisable()
+        {
+            Loc.Changed -= Refresh;
+            Ads.StatusChanged -= RefreshPrivacyOptions;
+            CommitVolume();
+        }
+
+        public void SelectLanguage(string code)
+        {
+            Loc.SetLanguage(code);
+            SetStatus("");
+            Refresh();
+        }
+
+        public static void OpenPrivacyPolicy() => Application.OpenURL(ReleaseInfo.PrivacyPolicyUrl);
+
+        void RefreshPrivacyOptions()
+        {
+            if (privacyOptionsButton != null) privacyOptionsButton.interactable = Ads.PrivacyOptionsRequired;
+        }
 
         void OnMusicChanged(float value)
         {
@@ -118,7 +156,7 @@ namespace DungeonKnight
         {
             SaveManager.ResetProgress();
             if (confirmPanel != null) confirmPanel.SetActive(false);
-            SetStatus("PROGRESS RESET");
+            SetStatus("settings.reset_done");
             Select(backButton);
         }
 
@@ -134,8 +172,10 @@ namespace DungeonKnight
             if (musicSlider != null) musicSlider.SetValueWithoutNotify(settings.musicVolume);
             if (sfxSlider != null) sfxSlider.SetValueWithoutNotify(settings.sfxVolume);
             RefreshVolumeLabels();
-            if (screenShakeLabel != null) screenShakeLabel.text = $"SCREEN SHAKE: {(settings.screenShake ? "ON" : "OFF")}";
-            if (autoAimLabel != null) autoAimLabel.text = $"AUTO AIM: {(settings.autoAim ? "ON" : "OFF")}";
+            if (screenShakeLabel != null) LocalizedText.Show(screenShakeLabel, settings.screenShake ? "settings.shake_on" : "settings.shake_off");
+            if (autoAimLabel != null) LocalizedText.Show(autoAimLabel, settings.autoAim ? "settings.aim_on" : "settings.aim_off");
+            RefreshLanguageButtons();
+            RefreshPrivacyOptions();
         }
 
         void RefreshVolumeLabels()
@@ -145,9 +185,29 @@ namespace DungeonKnight
             if (sfxLabel != null) sfxLabel.text = $"{Mathf.RoundToInt(settings.sfxVolume * 100f)}%";
         }
 
-        void SetStatus(string message)
+        void RefreshLanguageButtons()
         {
-            if (statusText != null) statusText.text = message;
+            if (languageButtons == null) return;
+            for (int i = 0; i < languageButtons.Length && i < languageCodes.Length; i++)
+            {
+                Button button = languageButtons[i];
+                if (button == null) continue;
+                bool selected = languageCodes[i] == Loc.Language;
+                if (button.targetGraphic != null) button.targetGraphic.color = selected ? selectedLanguageColor : Color.white;
+            }
+        }
+
+        void SetStatus(string key)
+        {
+            if (statusText == null) return;
+            if (string.IsNullOrEmpty(key))
+            {
+                LocalizedText localized = statusText.GetComponent<LocalizedText>();
+                if (localized != null) localized.SetKey(null);
+                statusText.text = "";
+                return;
+            }
+            LocalizedText.Show(statusText, key);
         }
 
         static void Select(Selectable selectable)

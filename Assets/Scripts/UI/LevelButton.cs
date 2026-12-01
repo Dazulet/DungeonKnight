@@ -27,19 +27,20 @@ namespace DungeonKnight
             if (button != null) button.interactable = unlocked;
             if (title != null)
             {
-                title.text = level.displayName;
+                LocalizedText.Show(title, "level.title", level.levelNumber);
                 title.color = unlocked ? unlockedTextColor : lockedTextColor;
             }
             if (detail == null) return;
             detail.color = unlocked ? unlockedTextColor : lockedTextColor;
             if (!unlocked)
             {
-                detail.text = "LOCKED";
+                LocalizedText.Show(detail, "level.locked");
                 return;
             }
             int limit = Mathf.RoundToInt(level.timeLimit);
-            string best = record != null ? $"BEST {record.bestScore}" : "NOT CLEARED";
-            detail.text = $"{level.EnemyCount} ENEMIES\nTIME {limit / 60}:{limit % 60:00}\n{best}";
+            string time = $"{limit / 60}:{limit % 60:00}";
+            if (record != null) LocalizedText.Show(detail, "level.detail_best", level.EnemyCount, time, record.bestScore);
+            else LocalizedText.Show(detail, "level.detail_new", level.EnemyCount, time);
         }
     }
 }

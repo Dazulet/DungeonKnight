@@ -1,0 +1,358 @@
+{
+  "entries": [
+    {
+      "key": "common.on",
+      "en": "ON",
+      "ru": "ВКЛ",
+      "kk": "ҚОСУЛЫ"
+    },
+    {
+      "key": "common.off",
+      "en": "OFF",
+      "ru": "ВЫКЛ",
+      "kk": "ӨШІРУЛІ"
+    },
+    {
+      "key": "menu.tagline",
+      "en": "CLEAR THE DUNGEON",
+      "ru": "ЗАЧИСТИ ПОДЗЕМЕЛЬЕ",
+      "kk": "ЗЫНДАНДЫ ТАЗАЛА"
+    },
+    {
+      "key": "menu.play",
+      "en": "PLAY",
+      "ru": "ИГРАТЬ",
+      "kk": "ОЙНАУ"
+    },
+    {
+      "key": "menu.endless",
+      "en": "ENDLESS",
+      "ru": "БЕСКОНЕЧНЫЙ",
+      "kk": "ШЕКСІЗ"
+    },
+    {
+      "key": "menu.settings",
+      "en": "SETTINGS",
+      "ru": "НАСТРОЙКИ",
+      "kk": "БАПТАУЛАР"
+    },
+    {
+      "key": "menu.quit",
+      "en": "QUIT",
+      "ru": "ВЫХОД",
+      "kk": "ШЫҒУ"
+    },
+    {
+      "key": "menu.save_notice",
+      "en": "SAVE FILE COULD NOT BE READ - STARTED WITH DEFAULTS",
+      "ru": "СОХРАНЕНИЕ НЕ ПРОЧИТАНО - ИГРА НАЧАТА ЗАНОВО",
+      "kk": "САҚТАУ ФАЙЛЫ ОҚЫЛМАДЫ - ОЙЫН ЖАҢАДАН БАСТАЛДЫ"
+    },
+    {
+      "key": "menu.controls",
+      "en": "WASD MOVE - SPACE SHOOT - ESC PAUSE",
+      "ru": "WASD - ХОДЬБА, ПРОБЕЛ - ВЫСТРЕЛ, ESC - ПАУЗА",
+      "kk": "WASD - ЖҮРУ, БОС ОРЫН - АТУ, ESC - ҮЗІЛІС"
+    },
+    {
+      "key": "menu.footer",
+      "en": "NARXOZ UNIVERSITY - GAME DEVELOPMENT FUNDAMENTALS",
+      "ru": "УНИВЕРСИТЕТ NARXOZ - ОСНОВЫ РАЗРАБОТКИ ИГР",
+      "kk": "NARXOZ УНИВЕРСИТЕТІ - ОЙЫН ЖАСАУ НЕГІЗДЕРІ"
+    },
+    {
+      "key": "level.select",
+      "en": "SELECT LEVEL",
+      "ru": "ВЫБЕРИ УРОВЕНЬ",
+      "kk": "ДЕҢГЕЙДІ ТАҢДА"
+    },
+    {
+      "key": "level.title",
+      "en": "LEVEL {0}",
+      "ru": "УРОВЕНЬ {0}",
+      "kk": "{0}-ДЕҢГЕЙ"
+    },
+    {
+      "key": "level.locked",
+      "en": "LOCKED",
+      "ru": "ЗАКРЫТО",
+      "kk": "ЖАБЫҚ"
+    },
+    {
+      "key": "level.detail_best",
+      "en": "{0} ENEMIES\nTIME {1}\nBEST {2}",
+      "ru": "ВРАГОВ: {0}\nВРЕМЯ {1}\nРЕКОРД {2}",
+      "kk": "ЖАУЛАР: {0}\nУАҚЫТ {1}\nРЕКОРД {2}"
+    },
+    {
+      "key": "level.detail_new",
+      "en": "{0} ENEMIES\nTIME {1}\nNOT CLEARED",
+      "ru": "ВРАГОВ: {0}\nВРЕМЯ {1}\nНЕ ПРОЙДЕН",
+      "kk": "ЖАУЛАР: {0}\nУАҚЫТ {1}\nӨТІЛМЕГЕН"
+    },
+    {
+      "key": "common.back",
+      "en": "BACK",
+      "ru": "НАЗАД",
+      "kk": "АРТҚА"
+    },
+    {
+      "key": "settings.title",
+      "en": "SETTINGS",
+      "ru": "НАСТРОЙКИ",
+      "kk": "БАПТАУЛАР"
+    },
+    {
+      "key": "settings.music",
+      "en": "MUSIC",
+      "ru": "МУЗЫКА",
+      "kk": "МУЗЫКА"
+    },
+    {
+      "key": "settings.sfx",
+      "en": "SFX",
+      "ru": "ЗВУКИ",
+      "kk": "ДЫБЫС"
+    },
+    {
+      "key": "settings.shake_on",
+      "en": "SCREEN SHAKE: ON",
+      "ru": "ТРЯСКА ЭКРАНА: ВКЛ",
+      "kk": "ЭКРАН ДІРІЛІ: ҚОСУЛЫ"
+    },
+    {
+      "key": "settings.shake_off",
+      "en": "SCREEN SHAKE: OFF",
+      "ru": "ТРЯСКА ЭКРАНА: ВЫКЛ",
+      "kk": "ЭКРАН ДІРІЛІ: ӨШІРУЛІ"
+    },
+    {
+      "key": "settings.aim_on",
+      "en": "AUTO AIM: ON",
+      "ru": "АВТОПРИЦЕЛ: ВКЛ",
+      "kk": "АВТОНЫСАНА: ҚОСУЛЫ"
+    },
+    {
+      "key": "settings.aim_off",
+      "en": "AUTO AIM: OFF",
+      "ru": "АВТОПРИЦЕЛ: ВЫКЛ",
+      "kk": "АВТОНЫСАНА: ӨШІРУЛІ"
+    },
+    {
+      "key": "settings.reset",
+      "en": "RESET PROGRESS",
+      "ru": "СБРОСИТЬ ПРОГРЕСС",
+      "kk": "ПРОГРЕСТІ ӨШІРУ"
+    },
+    {
+      "key": "settings.reset_done",
+      "en": "PROGRESS RESET",
+      "ru": "ПРОГРЕСС СБРОШЕН",
+      "kk": "ПРОГРЕСС ӨШІРІЛДІ"
+    },
+    {
+      "key": "settings.reset_title",
+      "en": "RESET PROGRESS?",
+      "ru": "СБРОСИТЬ ПРОГРЕСС?",
+      "kk": "ПРОГРЕСТІ ӨШІРЕМІЗ БЕ?"
+    },
+    {
+      "key": "settings.reset_body",
+      "en": "ALL LEVELS AND BEST SCORES\nWILL BE DELETED.\nSETTINGS ARE KEPT.",
+      "ru": "ВСЕ УРОВНИ И РЕКОРДЫ\nБУДУТ УДАЛЕНЫ.\nНАСТРОЙКИ ОСТАНУТСЯ.",
+      "kk": "БАРЛЫҚ ДЕҢГЕЙЛЕР МЕН РЕКОРДТАР\nӨШІРІЛЕДІ.\nБАПТАУЛАР САҚТАЛАДЫ."
+    },
+    {
+      "key": "settings.reset_yes",
+      "en": "RESET",
+      "ru": "СБРОСИТЬ",
+      "kk": "ӨШІРУ"
+    },
+    {
+      "key": "settings.reset_no",
+      "en": "CANCEL",
+      "ru": "ОТМЕНА",
+      "kk": "БАС ТАРТУ"
+    },
+    {
+      "key": "settings.language",
+      "en": "LANGUAGE",
+      "ru": "ЯЗЫК",
+      "kk": "ТІЛ"
+    },
+    {
+      "key": "settings.privacy_policy",
+      "en": "PRIVACY POLICY",
+      "ru": "ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ",
+      "kk": "ҚҰПИЯЛЫЛЫҚ САЯСАТЫ"
+    },
+    {
+      "key": "settings.privacy_options",
+      "en": "AD PRIVACY OPTIONS",
+      "ru": "НАСТРОЙКИ РЕКЛАМЫ",
+      "kk": "ЖАРНАМА БАПТАУЛАРЫ"
+    },
+    {
+      "key": "lang.kk",
+      "en": "ҚАЗАҚША",
+      "ru": "ҚАЗАҚША",
+      "kk": "ҚАЗАҚША"
+    },
+    {
+      "key": "lang.ru",
+      "en": "РУССКИЙ",
+      "ru": "РУССКИЙ",
+      "kk": "РУССКИЙ"
+    },
+    {
+      "key": "lang.en",
+      "en": "ENGLISH",
+      "ru": "ENGLISH",
+      "kk": "ENGLISH"
+    },
+    {
+      "key": "hud.goal",
+      "en": "TRY {0}   ENEMIES {1}",
+      "ru": "ПОПЫТКА {0}   ВРАГИ {1}",
+      "kk": "ӘРЕКЕТ {0}   ЖАУЛАР {1}"
+    },
+    {
+      "key": "hud.timer",
+      "en": "LEVEL {0}   TIME {1}",
+      "ru": "УРОВЕНЬ {0}   ВРЕМЯ {1}",
+      "kk": "{0}-ДЕҢГЕЙ   УАҚЫТ {1}"
+    },
+    {
+      "key": "hud.fps_on",
+      "en": "FPS {0}  LOW {1}  FX ON",
+      "ru": "FPS {0}  МИН {1}  FX ВКЛ",
+      "kk": "FPS {0}  МИН {1}  FX ҚОСУЛЫ"
+    },
+    {
+      "key": "hud.fps_off",
+      "en": "FPS {0}  LOW {1}  FX OFF",
+      "ru": "FPS {0}  МИН {1}  FX ВЫКЛ",
+      "kk": "FPS {0}  МИН {1}  FX ӨШІРУЛІ"
+    },
+    {
+      "key": "pause.title",
+      "en": "PAUSED",
+      "ru": "ПАУЗА",
+      "kk": "ҮЗІЛІС"
+    },
+    {
+      "key": "pause.resume",
+      "en": "RESUME",
+      "ru": "ПРОДОЛЖИТЬ",
+      "kk": "ЖАЛҒАСТЫРУ"
+    },
+    {
+      "key": "pause.restart",
+      "en": "RESTART",
+      "ru": "ЗАНОВО",
+      "kk": "ҚАЙТА БАСТАУ"
+    },
+    {
+      "key": "common.main_menu",
+      "en": "MAIN MENU",
+      "ru": "ГЛАВНОЕ МЕНЮ",
+      "kk": "БАСТЫ МӘЗІР"
+    },
+    {
+      "key": "pause.effects_on",
+      "en": "EFFECTS: ON",
+      "ru": "ЭФФЕКТЫ: ВКЛ",
+      "kk": "ЭФФЕКТ: ҚОСУЛЫ"
+    },
+    {
+      "key": "pause.effects_off",
+      "en": "EFFECTS: OFF",
+      "ru": "ЭФФЕКТЫ: ВЫКЛ",
+      "kk": "ЭФФЕКТ: ӨШІРУЛІ"
+    },
+    {
+      "key": "pause.fps_on",
+      "en": "FPS: ON",
+      "ru": "FPS: ВКЛ",
+      "kk": "FPS: ҚОСУЛЫ"
+    },
+    {
+      "key": "pause.fps_off",
+      "en": "FPS: OFF",
+      "ru": "FPS: ВЫКЛ",
+      "kk": "FPS: ӨШІРУЛІ"
+    },
+    {
+      "key": "pause.pool_on",
+      "en": "POOL: ON",
+      "ru": "ПУЛ: ВКЛ",
+      "kk": "ПУЛ: ҚОСУЛЫ"
+    },
+    {
+      "key": "pause.pool_off",
+      "en": "POOL: OFF",
+      "ru": "ПУЛ: ВЫКЛ",
+      "kk": "ПУЛ: ӨШІРУЛІ"
+    },
+    {
+      "key": "victory.title",
+      "en": "VICTORY",
+      "ru": "ПОБЕДА",
+      "kk": "ЖЕҢІС"
+    },
+    {
+      "key": "victory.cleared",
+      "en": "DUNGEON CLEARED",
+      "ru": "ПОДЗЕМЕЛЬЕ ЗАЧИЩЕНО",
+      "kk": "ЗЫНДАН ТАЗАРТЫЛДЫ"
+    },
+    {
+      "key": "victory.next",
+      "en": "NEXT LEVEL",
+      "ru": "СЛЕДУЮЩИЙ УРОВЕНЬ",
+      "kk": "КЕЛЕСІ ДЕҢГЕЙ"
+    },
+    {
+      "key": "victory.again",
+      "en": "PLAY AGAIN",
+      "ru": "ИГРАТЬ СНОВА",
+      "kk": "ҚАЙТА ОЙНАУ"
+    },
+    {
+      "key": "gameover.title",
+      "en": "GAME OVER",
+      "ru": "ИГРА ОКОНЧЕНА",
+      "kk": "ОЙЫН АЯҚТАЛДЫ"
+    },
+    {
+      "key": "gameover.retry",
+      "en": "TRY AGAIN",
+      "ru": "ЕЩЁ РАЗ",
+      "kk": "ҚАЙТАЛАУ"
+    },
+    {
+      "key": "gameover.extra_life",
+      "en": "+1 LIFE (AD)",
+      "ru": "+1 ЖИЗНЬ (РЕКЛАМА)",
+      "kk": "+1 ӨМІР (ЖАРНАМА)"
+    },
+    {
+      "key": "result.endless",
+      "en": "SCORE {0}\nCOINS {1}",
+      "ru": "ОЧКИ {0}\nМОНЕТЫ {1}",
+      "kk": "ҰПАЙ {0}\nТИЫН {1}"
+    },
+    {
+      "key": "result.time",
+      "en": "TIME {0}   TRY {1}\nSCORE {2}",
+      "ru": "ВРЕМЯ {0}   ПОПЫТКА {1}\nОЧКИ {2}",
+      "kk": "УАҚЫТ {0}   ӘРЕКЕТ {1}\nҰПАЙ {2}"
+    },
+    {
+      "key": "result.timeup",
+      "en": "TIME UP   TRY {0}\nSCORE {1}",
+      "ru": "ВРЕМЯ ВЫШЛО   ПОПЫТКА {0}\nОЧКИ {1}",
+      "kk": "УАҚЫТ БІТТІ   ӘРЕКЕТ {0}\nҰПАЙ {1}"
+    }
+  ]
+}

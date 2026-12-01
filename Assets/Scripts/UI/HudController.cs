@@ -67,7 +67,7 @@ namespace DungeonKnight
 
         void OnRemainingChanged(int remaining)
         {
-            if (goalText != null && goal != null) goalText.text = $"TRY {goal.Try}   ENEMIES {remaining}";
+            if (goalText != null && goal != null) LocalizedText.Show(goalText, "hud.goal", goal.Try, remaining);
         }
 
         void OnHeartsChanged(int current, int max) => ShowHearts(current, max);
@@ -146,7 +146,7 @@ namespace DungeonKnight
             int seconds = Mathf.CeilToInt(goal.TimeLeft);
             if (seconds == shownSeconds) return;
             shownSeconds = seconds;
-            timerText.text = $"LEVEL {goal.Level.levelNumber}   TIME {seconds / 60}:{seconds % 60:00}";
+            LocalizedText.Show(timerText, "hud.timer", goal.Level.levelNumber, $"{seconds / 60}:{seconds % 60:00}");
             timerText.color = seconds <= timerWarningSeconds ? timerWarningColor : timerColor;
         }
 

@@ -50,7 +50,7 @@ namespace DungeonKnight
             if (elapsed < interval) return;
             Fps = frames / elapsed;
             int low = worstFrame > 0f ? Mathf.RoundToInt(1f / worstFrame) : 0;
-            label.text = $"FPS {Mathf.RoundToInt(Fps)}  LOW {low}  FX {(JuiceFx.Enabled ? "ON" : "OFF")}";
+            label.text = Loc.Format(JuiceFx.Enabled ? "hud.fps_on" : "hud.fps_off", Mathf.RoundToInt(Fps), low);
             frames = 0;
             elapsed = 0f;
             worstFrame = 0f;

@@ -19,7 +19,7 @@ namespace DungeonKnight.EditorTools
 
         static readonly Vector2 MenuButtonSize = new Vector2(560f, 140f);
         static readonly Vector2 PauseButtonSize = new Vector2(560f, 120f);
-        static readonly Vector2 ToggleButtonSize = new Vector2(330f, 110f);
+        static readonly Vector2 ToggleButtonSize = new Vector2(360f, 110f);
 
         public static Result Build(GameManager game, ScoreManager score, PlayerHealth player, LevelGoal goal = null)
         {
@@ -156,15 +156,15 @@ namespace DungeonKnight.EditorTools
         static GameObject BuildPauseOverlay(Transform canvas, out Button resume, out Button restart, out Button menu,
             out Button effects, out Button fps, out Button pool)
         {
-            RectTransform panel = Overlay(canvas, "Pause Overlay", new Color(0f, 0f, 0f, 0.7f), "PAUSED", UiFactory.Gold, 840f);
-            resume = UiFactory.Button(panel, "Resume Button", "RESUME", UiFactory.Center, new Vector2(0f, 150f), PauseButtonSize);
-            restart = UiFactory.Button(panel, "Restart Button", "RESTART", UiFactory.Center, new Vector2(0f, 15f), PauseButtonSize);
-            menu = UiFactory.Button(panel, "Main Menu Button", "MAIN MENU", UiFactory.Center, new Vector2(0f, -120f), PauseButtonSize);
-            effects = UiFactory.Button(panel, "Effects Button", "EFFECTS: ON", UiFactory.Center, new Vector2(-175f, -268f),
+            RectTransform panel = Overlay(canvas, "Pause Overlay", new Color(0f, 0f, 0f, 0.7f), "pause.title", UiFactory.Gold, 840f);
+            resume = UiFactory.Button(panel, "Resume Button", "pause.resume", UiFactory.Center, new Vector2(0f, 150f), PauseButtonSize);
+            restart = UiFactory.Button(panel, "Restart Button", "pause.restart", UiFactory.Center, new Vector2(0f, 15f), PauseButtonSize);
+            menu = UiFactory.Button(panel, "Main Menu Button", "common.main_menu", UiFactory.Center, new Vector2(0f, -120f), PauseButtonSize);
+            effects = UiFactory.Button(panel, "Effects Button", "pause.effects_on", UiFactory.Center, new Vector2(-188f, -268f),
                 ToggleButtonSize, 40);
-            fps = UiFactory.Button(panel, "Fps Button", "FPS: OFF", UiFactory.Center, new Vector2(175f, -268f),
+            fps = UiFactory.Button(panel, "Fps Button", "pause.fps_off", UiFactory.Center, new Vector2(188f, -268f),
                 ToggleButtonSize, 40);
-            pool = UiFactory.Button(panel, "Pool Debug Button", "POOL: ON", UiFactory.Center, new Vector2(0f, -360f),
+            pool = UiFactory.Button(panel, "Pool Debug Button", "pause.pool_on", UiFactory.Center, new Vector2(0f, -360f),
                 new Vector2(340f, 62f), 30);
             GameObject overlay = panel.parent.gameObject;
             overlay.SetActive(false);
@@ -173,14 +173,14 @@ namespace DungeonKnight.EditorTools
 
         static GameObject BuildVictoryOverlay(Transform canvas, out Text result, out Button next, out Button again, out Button menu)
         {
-            RectTransform panel = Overlay(canvas, "Victory Overlay", new Color(0.02f, 0.12f, 0.08f, 0.8f), "VICTORY", UiFactory.Gold);
-            result = UiFactory.Text(panel, "Result", "DUNGEON CLEARED", 56, UiFactory.Center, new Vector2(0f, 130f),
+            RectTransform panel = Overlay(canvas, "Victory Overlay", new Color(0.02f, 0.12f, 0.08f, 0.8f), "victory.title", UiFactory.Gold);
+            result = UiFactory.Text(panel, "Result", "victory.cleared", 56, UiFactory.Center, new Vector2(0f, 130f),
                 new Vector2(740f, 160f));
             result.lineSpacing = 1.3f;
             var size = new Vector2(MenuButtonSize.x, 110f);
-            next = UiFactory.Button(panel, "Next Level Button", "NEXT LEVEL", UiFactory.Center, new Vector2(0f, -20f), size);
-            again = UiFactory.Button(panel, "Play Again Button", "PLAY AGAIN", UiFactory.Center, new Vector2(0f, -150f), size);
-            menu = UiFactory.Button(panel, "Main Menu Button", "MAIN MENU", UiFactory.Center, new Vector2(0f, -280f), size);
+            next = UiFactory.Button(panel, "Next Level Button", "victory.next", UiFactory.Center, new Vector2(0f, -20f), size);
+            again = UiFactory.Button(panel, "Play Again Button", "victory.again", UiFactory.Center, new Vector2(0f, -150f), size);
+            menu = UiFactory.Button(panel, "Main Menu Button", "common.main_menu", UiFactory.Center, new Vector2(0f, -280f), size);
             GameObject overlay = panel.parent.gameObject;
             overlay.SetActive(false);
             return overlay;
@@ -188,17 +188,17 @@ namespace DungeonKnight.EditorTools
 
         static GameObject BuildGameOverOverlay(Transform canvas, out Text result, out Button extraLife, out Button retry, out Button menu)
         {
-            RectTransform panel = Overlay(canvas, "Game Over Overlay", new Color(0.16f, 0.02f, 0.05f, 0.8f), "GAME OVER",
+            RectTransform panel = Overlay(canvas, "Game Over Overlay", new Color(0.16f, 0.02f, 0.05f, 0.8f), "gameover.title",
                 new Color(1f, 0.42f, 0.42f), 860f);
             result = UiFactory.Text(panel, "Result", "SCORE 0\nCOINS 0", 56, UiFactory.Center, new Vector2(0f, 175f),
                 new Vector2(740f, 150f));
             result.lineSpacing = 1.3f;
             var size = new Vector2(MenuButtonSize.x, 120f);
-            extraLife = UiFactory.Button(panel, "Extra Life Button", "+1 LIFE (AD)", UiFactory.Center, new Vector2(0f, 30f), size, 52);
+            extraLife = UiFactory.Button(panel, "Extra Life Button", "gameover.extra_life", UiFactory.Center, new Vector2(0f, 30f), size, 52);
             extraLife.GetComponent<Image>().color = new Color(1f, 0.86f, 0.45f);
             extraLife.gameObject.SetActive(false);
-            retry = UiFactory.Button(panel, "Retry Button", "TRY AGAIN", UiFactory.Center, new Vector2(0f, -110f), size);
-            menu = UiFactory.Button(panel, "Main Menu Button", "MAIN MENU", UiFactory.Center, new Vector2(0f, -250f), size);
+            retry = UiFactory.Button(panel, "Retry Button", "gameover.retry", UiFactory.Center, new Vector2(0f, -110f), size);
+            menu = UiFactory.Button(panel, "Main Menu Button", "common.main_menu", UiFactory.Center, new Vector2(0f, -250f), size);
             GameObject overlay = panel.parent.gameObject;
             overlay.SetActive(false);
             return overlay;

@@ -27,24 +27,26 @@ namespace DungeonKnight.EditorTools
                 new Vector2(1600f, 160f), color: UiFactory.Gold, outline: 8f);
             title.rectTransform.pivot = UiFactory.Center;
             title.gameObject.AddComponent<UiFloat>();
-            Text tagline = UiFactory.Text(safe, "Tagline", "CLEAR THE DUNGEON", 40, UiFactory.TopCenter, new Vector2(0f, -270f),
+            Text tagline = UiFactory.Text(safe, "Tagline", "menu.tagline", 40, UiFactory.TopCenter, new Vector2(0f, -270f),
                 new Vector2(1200f, 60f));
             tagline.rectTransform.pivot = UiFactory.Center;
 
-            Button play = UiFactory.Button(safe, "Play Button", "PLAY", UiFactory.Center, new Vector2(0f, 150f), MenuButtonSize, 70);
-            Button endless = UiFactory.Button(safe, "Endless Button", "ENDLESS", UiFactory.Center, new Vector2(0f, 10f), MenuButtonSize);
-            Button settingsButton = UiFactory.Button(safe, "Settings Button", "SETTINGS", UiFactory.Center, new Vector2(0f, -130f), MenuButtonSize);
-            Button quit = UiFactory.Button(safe, "Quit Button", "QUIT", UiFactory.Center, new Vector2(0f, -270f), MenuButtonSize);
+            Button play = UiFactory.Button(safe, "Play Button", "menu.play", UiFactory.Center, new Vector2(0f, 170f), MenuButtonSize, 70);
+            Button endless = UiFactory.Button(safe, "Endless Button", "menu.endless", UiFactory.Center, new Vector2(0f, 40f), MenuButtonSize);
+            Button settingsButton = UiFactory.Button(safe, "Settings Button", "menu.settings", UiFactory.Center, new Vector2(0f, -90f), MenuButtonSize);
+            Button quit = UiFactory.Button(safe, "Quit Button", "menu.quit", UiFactory.Center, new Vector2(0f, -220f), MenuButtonSize);
 
-            Text notice = UiFactory.Text(safe, "Save Notice", "SAVE FILE COULD NOT BE READ - STARTED WITH DEFAULTS", 36,
-                UiFactory.BottomCenter, new Vector2(0f, 150f), new Vector2(1600f, 50f), color: new Color(1f, 0.55f, 0.45f));
+            Text notice = UiFactory.Text(safe, "Save Notice", "menu.save_notice", 36,
+                UiFactory.BottomCenter, new Vector2(0f, 225f), new Vector2(1600f, 50f), color: new Color(1f, 0.55f, 0.45f));
             notice.rectTransform.pivot = UiFactory.Center;
             notice.gameObject.SetActive(false);
 
-            UiFactory.Text(safe, "Controls Hint", "WASD MOVE - SPACE SHOOT - ESC PAUSE", 40, UiFactory.BottomCenter,
-                new Vector2(0f, 90f), new Vector2(1600f, 50f), color: new Color(0.8f, 0.76f, 0.7f)).rectTransform.pivot = UiFactory.Center;
-            UiFactory.Text(safe, "Footer", "NARXOZ UNIVERSITY - GAME DEVELOPMENT FUNDAMENTALS", 40, UiFactory.BottomCenter,
-                new Vector2(0f, 36f), new Vector2(1800f, 50f), color: new Color(0.6f, 0.56f, 0.62f)).rectTransform.pivot = UiFactory.Center;
+            Text footer = UiFactory.Text(safe, "Footer", "menu.footer", 40, UiFactory.BottomCenter,
+                new Vector2(0f, 165f), new Vector2(1800f, 50f), color: new Color(0.6f, 0.56f, 0.62f));
+            footer.rectTransform.pivot = UiFactory.Center;
+            Text hint = UiFactory.Text(safe, "Controls Hint", "menu.controls", 40, UiFactory.BottomCenter,
+                new Vector2(0f, 105f), new Vector2(1600f, 50f), color: new Color(0.8f, 0.76f, 0.7f));
+            hint.rectTransform.pivot = UiFactory.Center;
 
             LevelSelectPanel levelSelect = BuildLevelSelect(canvas.transform);
             SettingsPanel settings = BuildSettings(canvas.transform);
@@ -57,6 +59,7 @@ namespace DungeonKnight.EditorTools
             BuilderUtil.Set(menu, "levelSelect", levelSelect);
             BuilderUtil.Set(menu, "settings", settings);
             BuilderUtil.Set(menu, "saveNotice", notice);
+            BuilderUtil.Set(menu, "keyboardHint", hint.gameObject);
 
             UiFactory.EventSystem();
 
@@ -78,7 +81,7 @@ namespace DungeonKnight.EditorTools
 
         static LevelSelectPanel BuildLevelSelect(Transform canvas)
         {
-            RectTransform panel = Overlay(canvas, "Level Select Overlay", new Vector2(1240f, 820f), "SELECT LEVEL", out GameObject overlay);
+            RectTransform panel = Overlay(canvas, "Level Select Overlay", new Vector2(1240f, 820f), "level.select", out GameObject overlay);
 
             RectTransform list = UiFactory.Rect(panel, "Level List", UiFactory.Center, new Vector2(0f, 10f), new Vector2(1160f, LevelButtonSize.y));
             var layout = list.gameObject.AddComponent<HorizontalLayoutGroup>();
@@ -101,7 +104,7 @@ namespace DungeonKnight.EditorTools
             BuilderUtil.Set(item, "title", levelTitle);
             BuilderUtil.Set(item, "detail", levelDetail);
 
-            Button back = UiFactory.Button(panel, "Back Button", "BACK", UiFactory.Center, new Vector2(0f, -320f), PanelButtonSize);
+            Button back = UiFactory.Button(panel, "Back Button", "common.back", UiFactory.Center, new Vector2(0f, -320f), PanelButtonSize);
 
             var levelSelect = overlay.AddComponent<LevelSelectPanel>();
             BuilderUtil.Set(levelSelect, "panel", overlay);
@@ -112,24 +115,37 @@ namespace DungeonKnight.EditorTools
 
         static SettingsPanel BuildSettings(Transform canvas)
         {
-            RectTransform panel = Overlay(canvas, "Settings Overlay", new Vector2(1000f, 1020f), "SETTINGS", out GameObject overlay);
-            var wide = new Vector2(760f, 112f);
-            Slider music = VolumeSlider(panel, "Music Volume", "MUSIC", 290f, out Text musicValue);
-            Slider sfx = VolumeSlider(panel, "SFX Volume", "SFX", 180f, out Text sfxValue);
-            Button shake = UiFactory.Button(panel, "Screen Shake Button", "SCREEN SHAKE: ON", UiFactory.Center, new Vector2(0f, 55f), wide, 52);
-            Button aim = UiFactory.Button(panel, "Auto Aim Button", "AUTO AIM: ON", UiFactory.Center, new Vector2(0f, -70f), wide, 52);
-            Button reset = UiFactory.Button(panel, "Reset Progress Button", "RESET PROGRESS", UiFactory.Center, new Vector2(0f, -195f), wide, 52);
-            Text status = UiFactory.Text(panel, "Status", "", 40, UiFactory.Center, new Vector2(0f, -287f), new Vector2(900f, 50f),
-                color: UiFactory.Gold);
-            Button back = UiFactory.Button(panel, "Back Button", "BACK", UiFactory.Center, new Vector2(0f, -385f), PanelButtonSize);
+            RectTransform panel = Overlay(canvas, "Settings Overlay", new Vector2(1400f, 1020f), "settings.title", out GameObject overlay);
+            const float left = -335f;
+            const float right = 335f;
+            var wide = new Vector2(620f, 104f);
+            Slider music = VolumeSlider(panel, "Music Volume", "settings.music", new Vector2(left, 290f), out Text musicValue);
+            Slider sfx = VolumeSlider(panel, "SFX Volume", "settings.sfx", new Vector2(left, 180f), out Text sfxValue);
+            Button shake = UiFactory.Button(panel, "Screen Shake Button", "settings.shake_on", UiFactory.Center, new Vector2(left, 55f), wide, 46);
+            Button aim = UiFactory.Button(panel, "Auto Aim Button", "settings.aim_on", UiFactory.Center, new Vector2(left, -65f), wide, 46);
+            Button reset = UiFactory.Button(panel, "Reset Progress Button", "settings.reset", UiFactory.Center, new Vector2(left, -185f), wide, 46);
 
-            RectTransform confirm = Overlay(overlay.transform, "Reset Confirm", new Vector2(960f, 600f), "RESET PROGRESS?", out GameObject confirmOverlay);
-            Text body = UiFactory.Text(confirm, "Message", "ALL LEVELS AND BEST SCORES\nWILL BE DELETED.\nSETTINGS ARE KEPT.", 40,
-                UiFactory.Center, new Vector2(0f, 30f), new Vector2(900f, 200f));
+            UiFactory.Text(panel, "Language Label", "settings.language", 48, UiFactory.Center, new Vector2(right, 290f),
+                new Vector2(620f, 80f), color: UiFactory.Gold);
+            var languageSize = new Vector2(200f, 104f);
+            Button kazakh = UiFactory.Button(panel, "Kazakh Button", "lang.kk", UiFactory.Center, new Vector2(right - 210f, 180f), languageSize, 34);
+            Button russian = UiFactory.Button(panel, "Russian Button", "lang.ru", UiFactory.Center, new Vector2(right, 180f), languageSize, 34);
+            Button english = UiFactory.Button(panel, "English Button", "lang.en", UiFactory.Center, new Vector2(right + 210f, 180f), languageSize, 34);
+            Button policy = UiFactory.Button(panel, "Privacy Policy Button", "settings.privacy_policy", UiFactory.Center, new Vector2(right, 55f), wide, 46);
+            Button privacyOptions = UiFactory.Button(panel, "Privacy Options Button", "settings.privacy_options", UiFactory.Center,
+                new Vector2(right, -65f), wide, 46);
+
+            Text status = UiFactory.Text(panel, "Status", "", 40, UiFactory.Center, new Vector2(0f, -287f), new Vector2(1200f, 50f),
+                color: UiFactory.Gold);
+            Button back = UiFactory.Button(panel, "Back Button", "common.back", UiFactory.Center, new Vector2(0f, -385f), PanelButtonSize);
+
+            RectTransform confirm = Overlay(overlay.transform, "Reset Confirm", new Vector2(1100f, 600f), "settings.reset_title", out GameObject confirmOverlay);
+            Text body = UiFactory.Text(confirm, "Message", "settings.reset_body", 40,
+                UiFactory.Center, new Vector2(0f, 30f), new Vector2(1040f, 200f));
             body.lineSpacing = 1.3f;
-            Button yes = UiFactory.Button(confirm, "Confirm Reset Button", "RESET", UiFactory.Center, new Vector2(-210f, -190f),
+            Button yes = UiFactory.Button(confirm, "Confirm Reset Button", "settings.reset_yes", UiFactory.Center, new Vector2(-210f, -190f),
                 new Vector2(380f, 120f));
-            Button no = UiFactory.Button(confirm, "Cancel Reset Button", "CANCEL", UiFactory.Center, new Vector2(210f, -190f),
+            Button no = UiFactory.Button(confirm, "Cancel Reset Button", "settings.reset_no", UiFactory.Center, new Vector2(210f, -190f),
                 new Vector2(380f, 120f));
 
             var settings = overlay.AddComponent<SettingsPanel>();
@@ -143,6 +159,9 @@ namespace DungeonKnight.EditorTools
             BuilderUtil.Set(settings, "autoAimButton", aim);
             BuilderUtil.Set(settings, "autoAimLabel", aim.transform.Find("Label").GetComponent<Text>());
             BuilderUtil.Set(settings, "resetButton", reset);
+            BuilderUtil.Set(settings, "languageButtons", new[] { kazakh, russian, english });
+            BuilderUtil.Set(settings, "privacyPolicyButton", policy);
+            BuilderUtil.Set(settings, "privacyOptionsButton", privacyOptions);
             BuilderUtil.Set(settings, "backButton", back);
             BuilderUtil.Set(settings, "statusText", status);
             BuilderUtil.Set(settings, "confirmPanel", confirmOverlay);
@@ -151,14 +170,14 @@ namespace DungeonKnight.EditorTools
             return settings;
         }
 
-        static Slider VolumeSlider(Transform parent, string name, string label, float y, out Text value)
+        static Slider VolumeSlider(Transform parent, string name, string label, Vector2 position, out Text value)
         {
-            RectTransform row = UiFactory.Rect(parent, name, UiFactory.Center, new Vector2(0f, y), new Vector2(760f, 96f));
-            UiFactory.Text(row, "Label", label, 48, UiFactory.Center, new Vector2(-280f, 3f), new Vector2(200f, 80f), TextAnchor.MiddleLeft);
-            value = UiFactory.Text(row, "Value", "80%", 46, UiFactory.Center, new Vector2(315f, 3f), new Vector2(130f, 80f),
+            RectTransform row = UiFactory.Rect(parent, name, UiFactory.Center, position, new Vector2(620f, 96f));
+            UiFactory.Text(row, "Label", label, 44, UiFactory.Center, new Vector2(-225f, 3f), new Vector2(170f, 80f), TextAnchor.MiddleLeft);
+            value = UiFactory.Text(row, "Value", "80%", 44, UiFactory.Center, new Vector2(255f, 3f), new Vector2(110f, 80f),
                 TextAnchor.MiddleRight, UiFactory.Gold);
 
-            RectTransform root = UiFactory.Rect(row, "Slider", UiFactory.Center, new Vector2(40f, 0f), new Vector2(350f, 72f));
+            RectTransform root = UiFactory.Rect(row, "Slider", UiFactory.Center, new Vector2(25f, 0f), new Vector2(290f, 72f));
             RectTransform track = UiFactory.Area(root, "Background", new Vector2(0f, 0.32f), new Vector2(1f, 0.68f));
             Image trackImage = UiFactory.Image(track, null, new Color(0.13f, 0.09f, 0.13f, 1f), raycast: true);
             var trackEdge = track.gameObject.AddComponent<Outline>();

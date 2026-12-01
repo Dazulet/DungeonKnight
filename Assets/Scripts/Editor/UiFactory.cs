@@ -90,7 +90,8 @@ namespace DungeonKnight.EditorTools
             RectTransform rt = Rect(parent, name, anchor, position, rectSize);
             var text = rt.gameObject.AddComponent<Text>();
             text.font = BuilderUtil.PixelFont();
-            text.text = content;
+            bool localized = Loc.Has(content);
+            text.text = localized ? Loc.Get(content, Loc.English) : content;
             text.fontSize = size;
             text.alignment = alignment;
             text.color = color ?? TextColor;
@@ -103,6 +104,7 @@ namespace DungeonKnight.EditorTools
                 shadow.effectColor = new Color(0.05f, 0.03f, 0.08f, 1f);
                 shadow.effectDistance = new Vector2(outline, -outline);
             }
+            if (localized) BuilderUtil.Set(rt.gameObject.AddComponent<LocalizedText>(), "key", content);
             return text;
         }
 

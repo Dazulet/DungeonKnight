@@ -23,6 +23,16 @@ namespace DungeonKnight
         public bool showFps;
         public float musicVolume = DefaultMusicVolume;
         public float sfxVolume = DefaultSfxVolume;
+        public string language = "";
+
+        static readonly string[] LanguageCodes = { "", "kk", "ru", "en" };
+
+        public bool ValidateLanguage()
+        {
+            if (Array.IndexOf(LanguageCodes, language) >= 0) return false;
+            language = "";
+            return true;
+        }
 
         public bool ValidateVolumes()
         {
@@ -96,6 +106,7 @@ namespace DungeonKnight
             if (bestScores == null) { bestScores = new List<LevelRecord>(); changed = true; }
             if (settings == null) { settings = new GameSettings(); changed = true; }
             changed |= settings.ValidateVolumes();
+            changed |= settings.ValidateLanguage();
 
             changed |= KeepLevelsInRange(completedLevels, lastLevel);
             changed |= KeepLevelsInRange(unlockedLevels, lastLevel);

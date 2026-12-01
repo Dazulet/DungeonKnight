@@ -104,6 +104,13 @@ namespace DungeonKnight
             SaveSettings();
         }
 
+        public static void SetLanguage(string code)
+        {
+            if (Settings.language == code) return;
+            Settings.language = code;
+            SaveSettings();
+        }
+
         public static void SetMusicVolume(float value, bool save)
         {
             Settings.musicVolume = Mathf.Clamp01(value);

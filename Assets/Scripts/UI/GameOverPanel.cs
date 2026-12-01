@@ -52,7 +52,7 @@ namespace DungeonKnight
                 return;
             }
             leaving = false;
-            if (resultText != null) resultText.text = ResultText();
+            if (resultText != null) ShowResult();
             bool hasNext = nextButton != null && NextLevel() != null;
             if (nextButton != null) nextButton.gameObject.SetActive(hasNext);
             panel.SetActive(true);
@@ -90,13 +90,21 @@ namespace DungeonKnight
             Ads.ShowInterstitialThen(go);
         }
 
-        string ResultText()
+        void ShowResult()
         {
             int points = score != null ? score.Score : 0;
-            if (goal == null) return $"SCORE {points}\nCOINS {(score != null ? score.Coins : 0)}";
+            if (goal == null)
+            {
+                LocalizedText.Show(resultText, "result.endless", points, score != null ? score.Coins : 0);
+                return;
+            }
+            if (goal.TimedOut)
+            {
+                LocalizedText.Show(resultText, "result.timeup", goal.Try, points);
+                return;
+            }
             int seconds = Mathf.FloorToInt(goal.ElapsedTime);
-            string time = goal.TimedOut ? "TIME UP" : $"TIME {seconds / 60}:{seconds % 60:00}";
-            return $"{time}   TRY {goal.Try}\nSCORE {points}";
+            LocalizedText.Show(resultText, "result.time", $"{seconds / 60}:{seconds % 60:00}", goal.Try, points);
         }
 
         LevelData NextLevel()
