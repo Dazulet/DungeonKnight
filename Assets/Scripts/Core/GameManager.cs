@@ -15,11 +15,13 @@ namespace DungeonKnight
         bool playerDead;
         bool levelComplete;
         bool levelFailed;
+        bool revived;
 
         bool IsOver => playerDead || levelComplete || levelFailed;
 
         public GameState State { get; private set; } = GameState.Playing;
         public event Action<GameState> StateChanged;
+        public bool CanRevive => playerDead && !revived && State == GameState.GameOver && player != null;
 
         void Awake()
         {
@@ -86,6 +88,16 @@ namespace DungeonKnight
             GameAudio.Play(SoundId.Defeat);
             if (State == GameState.Paused) SetPausedUnchecked(GameState.Playing);
             StartCoroutine(GameOverAfterDelay());
+            return true;
+        }
+
+        public bool Revive()
+        {
+            if (!CanRevive) return false;
+            revived = true;
+            playerDead = false;
+            player.Revive();
+            SetPausedUnchecked(GameState.Playing);
             return true;
         }
 

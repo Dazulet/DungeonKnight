@@ -11,6 +11,8 @@ namespace DungeonKnight
         [SerializeField] HitFlash hitFlash;
         [SerializeField] GameObject deathEffect;
         [SerializeField] GameObject damageParticles;
+        [SerializeField, Min(1)] int reviveHearts = 1;
+        [SerializeField, Min(0f)] float reviveInvulnerableTime = 2f;
 
         float invulnerableUntil;
 
@@ -22,6 +24,7 @@ namespace DungeonKnight
         public event Action<int, int> HeartsChanged;
         public event Action Damaged;
         public event Action Died;
+        public event Action Revived;
 
         void Awake()
         {
@@ -53,6 +56,18 @@ namespace DungeonKnight
             if (body != null) body.enabled = false;
             foreach (var c in GetComponentsInChildren<Collider2D>()) c.enabled = false;
             Died?.Invoke();
+        }
+
+        public bool Revive()
+        {
+            if (IsAlive) return false;
+            Hearts = Mathf.Clamp(reviveHearts, 1, MaxHearts);
+            invulnerableUntil = Time.time + reviveInvulnerableTime;
+            if (body != null) body.enabled = true;
+            foreach (var c in GetComponentsInChildren<Collider2D>(true)) c.enabled = true;
+            HeartsChanged?.Invoke(Hearts, MaxHearts);
+            Revived?.Invoke();
+            return true;
         }
 
         void Update()

@@ -77,7 +77,8 @@ namespace DungeonKnight.EditorTools
 
             GameObject pauseOverlay = BuildPauseOverlay(canvas.transform, out Button resume, out Button restart, out Button pauseMenu,
                 out Button effects, out Button fpsToggle);
-            GameObject gameOverOverlay = BuildGameOverOverlay(canvas.transform, out Text result, out Button retry, out Button gameOverMenu);
+            GameObject gameOverOverlay = BuildGameOverOverlay(canvas.transform, out Text result, out Button extraLife, out Button retry,
+                out Button gameOverMenu);
 
             Text goalText = null;
             Text timerText = null;
@@ -134,6 +135,7 @@ namespace DungeonKnight.EditorTools
             BuilderUtil.Set(gameOver, "resultText", result);
             BuilderUtil.Set(gameOver, "retryButton", retry);
             BuilderUtil.Set(gameOver, "menuButton", gameOverMenu);
+            BuilderUtil.Set(gameOver, "extraLifeButton", extraLife);
 
             return new Result(joystick, shoot);
         }
@@ -180,15 +182,19 @@ namespace DungeonKnight.EditorTools
             return overlay;
         }
 
-        static GameObject BuildGameOverOverlay(Transform canvas, out Text result, out Button retry, out Button menu)
+        static GameObject BuildGameOverOverlay(Transform canvas, out Text result, out Button extraLife, out Button retry, out Button menu)
         {
             RectTransform panel = Overlay(canvas, "Game Over Overlay", new Color(0.16f, 0.02f, 0.05f, 0.8f), "GAME OVER",
-                new Color(1f, 0.42f, 0.42f));
-            result = UiFactory.Text(panel, "Result", "SCORE 0\nCOINS 0", 60, UiFactory.Center, new Vector2(0f, 110f),
-                new Vector2(700f, 180f));
+                new Color(1f, 0.42f, 0.42f), 860f);
+            result = UiFactory.Text(panel, "Result", "SCORE 0\nCOINS 0", 56, UiFactory.Center, new Vector2(0f, 175f),
+                new Vector2(740f, 150f));
             result.lineSpacing = 1.3f;
-            retry = UiFactory.Button(panel, "Retry Button", "TRY AGAIN", UiFactory.Center, new Vector2(0f, -90f), MenuButtonSize);
-            menu = UiFactory.Button(panel, "Main Menu Button", "MAIN MENU", UiFactory.Center, new Vector2(0f, -260f), MenuButtonSize);
+            var size = new Vector2(MenuButtonSize.x, 120f);
+            extraLife = UiFactory.Button(panel, "Extra Life Button", "+1 LIFE (AD)", UiFactory.Center, new Vector2(0f, 30f), size, 52);
+            extraLife.GetComponent<Image>().color = new Color(1f, 0.86f, 0.45f);
+            extraLife.gameObject.SetActive(false);
+            retry = UiFactory.Button(panel, "Retry Button", "TRY AGAIN", UiFactory.Center, new Vector2(0f, -110f), size);
+            menu = UiFactory.Button(panel, "Main Menu Button", "MAIN MENU", UiFactory.Center, new Vector2(0f, -250f), size);
             GameObject overlay = panel.parent.gameObject;
             overlay.SetActive(false);
             return overlay;

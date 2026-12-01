@@ -3,7 +3,6 @@ using UnityEngine;
 
 namespace DungeonKnight
 {
-    
     public class EnemySpawner : MonoBehaviour
     {
         [SerializeField] EndlessData data;
@@ -35,7 +34,8 @@ namespace DungeonKnight
             {
                 float t = Mathf.Clamp01(runTime / data.rampDuration);
                 yield return new WaitForSeconds(Mathf.Lerp(data.startInterval, data.minInterval, t));
-                if (player == null || !player.IsAlive) yield break;
+                if (player == null) yield break;
+                if (!player.IsAlive) continue;
                 if (EnemyHealth.ActiveCount < data.maxAlive) TrySpawn();
             }
         }

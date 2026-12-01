@@ -13,6 +13,7 @@ namespace DungeonKnight
         [SerializeField] LevelSelectPanel levelSelect;
         [SerializeField] SettingsPanel settings;
         [SerializeField] Text saveNotice;
+        [SerializeField] GameObject keyboardHint;
 
         static bool noticeShown;
 
@@ -31,15 +32,25 @@ namespace DungeonKnight
             if (RefCheck.Valid(this, quitButton, nameof(quitButton)))
                 quitButton.onClick.AddListener(Quit);
             if (RefCheck.Valid(this, settings, nameof(settings)))
-                settings.Closed += () => Select(settingsButton);
+                settings.Closed += () => OnOverlayClosed(settingsButton);
             if (RefCheck.Valid(this, levelSelect, nameof(levelSelect)))
-                levelSelect.Closed += () => Select(playButton);
+                levelSelect.Closed += () => OnOverlayClosed(playButton);
+            if (keyboardHint != null) keyboardHint.SetActive(!Application.isMobilePlatform);
         }
 
         void Start()
         {
             Select(playButton);
             ShowSaveNotice();
+            Ads.ShowMenuBanner();
+        }
+
+        void OnDestroy() => Ads.DestroyBanner();
+
+        void OnOverlayClosed(Button focus)
+        {
+            Select(focus);
+            Ads.ShowMenuBanner();
         }
 
         void Update()
@@ -61,6 +72,7 @@ namespace DungeonKnight
         public void OpenSettings()
         {
             if (saveNotice != null) saveNotice.gameObject.SetActive(false);
+            Ads.HideBanner();
             if (settings != null) settings.Open();
         }
 
@@ -72,6 +84,7 @@ namespace DungeonKnight
 
         public void Play()
         {
+            Ads.HideBanner();
             if (levelSelect != null) levelSelect.Open();
         }
 

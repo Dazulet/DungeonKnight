@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -15,37 +16,78 @@ namespace DungeonKnight
         [SerializeField] Button retryButton;
         [SerializeField] Button nextButton;
         [SerializeField] Button menuButton;
+        [SerializeField] Button extraLifeButton;
+
+        bool leaving;
 
         void Awake()
         {
             RefCheck.Valid(this, game, nameof(game));
             RefCheck.Valid(this, panel, nameof(panel));
-            if (retryButton != null) retryButton.onClick.AddListener(() => game.Restart());
-            if (menuButton != null) menuButton.onClick.AddListener(() => game.ReturnToMenu());
-            if (nextButton != null) nextButton.onClick.AddListener(() => LevelSession.TryStart(NextLevel()));
+            if (retryButton != null) retryButton.onClick.AddListener(() => Leave(game.Restart));
+            if (menuButton != null) menuButton.onClick.AddListener(() => Leave(game.ReturnToMenu));
+            if (nextButton != null) nextButton.onClick.AddListener(() => Leave(() => LevelSession.TryStart(NextLevel())));
+            if (extraLifeButton != null) extraLifeButton.onClick.AddListener(WatchAdForLife);
             if (panel != null) panel.SetActive(false);
         }
 
         void OnEnable()
         {
             if (game != null) game.StateChanged += OnStateChanged;
+            Ads.StatusChanged += RefreshExtraLife;
         }
 
         void OnDisable()
         {
             if (game != null) game.StateChanged -= OnStateChanged;
+            Ads.StatusChanged -= RefreshExtraLife;
         }
 
         void OnStateChanged(GameState state)
         {
-            if (state != showOn || panel == null) return;
+            if (panel == null) return;
+            if (state != showOn)
+            {
+                panel.SetActive(false);
+                return;
+            }
+            leaving = false;
             if (resultText != null) resultText.text = ResultText();
             bool hasNext = nextButton != null && NextLevel() != null;
             if (nextButton != null) nextButton.gameObject.SetActive(hasNext);
             panel.SetActive(true);
+            RefreshExtraLife();
             Button selected = hasNext ? nextButton : retryButton;
             if (selected != null && EventSystem.current != null)
                 EventSystem.current.SetSelectedGameObject(selected.gameObject);
+        }
+
+        public bool ExtraLifeOffered => extraLifeButton != null && extraLifeButton.gameObject.activeSelf;
+
+        void RefreshExtraLife()
+        {
+            if (extraLifeButton == null) return;
+            bool offer = panel != null && panel.activeSelf && game != null && game.CanRevive && Ads.RewardedReady && !leaving;
+            extraLifeButton.gameObject.SetActive(offer);
+        }
+
+        public void WatchAdForLife()
+        {
+            if (leaving || game == null || !game.CanRevive) return;
+            if (!Ads.ShowRewarded(GiveExtraLife, RefreshExtraLife)) RefreshExtraLife();
+        }
+
+        void GiveExtraLife()
+        {
+            if (game != null && game.Revive()) GameAudio.Play(SoundId.CoinPickup);
+        }
+
+        void Leave(Action go)
+        {
+            if (leaving || Ads.ShowingFullScreen) return;
+            leaving = true;
+            RefreshExtraLife();
+            Ads.ShowInterstitialThen(go);
         }
 
         string ResultText()
