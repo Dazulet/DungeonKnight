@@ -25,14 +25,15 @@ namespace DungeonKnight.EditorTools
             ConfigureFont();
             Physics2D.gravity = Vector2.zero;
             QualitySettings.antiAliasing = 0;
+            ReleaseBuilder.ConfigureRelease();
         }
 
         static void ConfigurePlayer()
         {
             PlayerSettings.companyName = "Narxoz University";
             PlayerSettings.productName = "Dungeon Knight";
-            PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, "com.daulet.dungeonknight");
-            PlayerSettings.bundleVersion = "1.0.0";
+            PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Android, ReleaseInfo.PackageName);
+            PlayerSettings.bundleVersion = ReleaseInfo.Version;
 
             PlayerSettings.defaultInterfaceOrientation = UIOrientation.AutoRotation;
             PlayerSettings.allowedAutorotateToPortrait = false;

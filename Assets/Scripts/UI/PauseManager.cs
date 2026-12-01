@@ -17,6 +17,8 @@ namespace DungeonKnight
         [SerializeField] Text effectsLabel;
         [SerializeField] Button fpsButton;
         [SerializeField] Text fpsLabel;
+        [SerializeField] Button poolButton;
+        [SerializeField] Text poolLabel;
         [Tooltip("HUD controls hidden while paused or after game over.")]
         [SerializeField] GameObject[] gameplayControls;
 
@@ -30,7 +32,18 @@ namespace DungeonKnight
             if (menuButton != null) menuButton.onClick.AddListener(() => game.ReturnToMenu());
             if (effectsButton != null) effectsButton.onClick.AddListener(() => JuiceFx.SetEnabled(!JuiceFx.Enabled));
             if (fpsButton != null) fpsButton.onClick.AddListener(() => SaveManager.SetShowFps(!SaveManager.Settings.showFps));
+            if (poolButton != null)
+            {
+                poolButton.onClick.AddListener(TogglePooling);
+                poolButton.gameObject.SetActive(Debug.isDebugBuild);
+            }
             if (pausePanel != null) pausePanel.SetActive(false);
+        }
+
+        void TogglePooling()
+        {
+            Pools.Enabled = !Pools.Enabled;
+            RefreshLabels();
         }
 
         void OnEnable()
@@ -50,6 +63,7 @@ namespace DungeonKnight
         {
             if (effectsLabel != null) effectsLabel.text = $"EFFECTS: {(JuiceFx.Enabled ? "ON" : "OFF")}";
             if (fpsLabel != null) fpsLabel.text = $"FPS: {(SaveManager.Settings.showFps ? "ON" : "OFF")}";
+            if (poolLabel != null) poolLabel.text = $"POOL: {(Pools.Enabled ? "ON" : "OFF")}";
         }
 
         void Update()

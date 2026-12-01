@@ -2,7 +2,6 @@ using UnityEngine;
 
 namespace DungeonKnight
 {
-   
     public class PlayerCombat : MonoBehaviour
     {
         [SerializeField] PlayerStats stats;
@@ -11,6 +10,7 @@ namespace DungeonKnight
         [SerializeField] PlayerHealth health;
         [SerializeField] Projectile projectilePrefab;
         [SerializeField] Transform muzzle;
+        [SerializeField, Min(0)] int prewarmBolts = 8;
 
         float nextShotTime;
 
@@ -21,6 +21,11 @@ namespace DungeonKnight
             RefCheck.Valid(this, controller, nameof(controller));
             RefCheck.Valid(this, projectilePrefab, nameof(projectilePrefab));
             if (muzzle == null) muzzle = transform;
+        }
+
+        void Start()
+        {
+            if (projectilePrefab != null) Pools.Prewarm(projectilePrefab.gameObject, prewarmBolts);
         }
 
         void Update()
@@ -43,8 +48,8 @@ namespace DungeonKnight
 
             controller.FaceTowards(direction);
             GameAudio.Play(SoundId.PlayerShoot);
-            Projectile bolt = Instantiate(projectilePrefab, origin, Quaternion.identity);
-            bolt.Launch(direction, stats.boltSpeed, stats.boltDamage, stats.boltLifetime, stats.boltKnockback);
+            Projectile bolt = Pools.Spawn(projectilePrefab, origin, Quaternion.identity);
+            if (bolt != null) bolt.Launch(direction, stats.boltSpeed, stats.boltDamage, stats.boltLifetime, stats.boltKnockback);
         }
     }
 }

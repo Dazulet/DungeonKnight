@@ -61,7 +61,7 @@ namespace DungeonKnight
             float lead = Mathf.Min(spawnEffectLead, spawn.spawnDelay);
             yield return new WaitForSeconds(spawn.spawnDelay - lead);
             if (!CanSpawn) yield break;
-            if (spawnEffect != null) Instantiate(spawnEffect, spawn.position, Quaternion.identity);
+            Pools.Spawn(spawnEffect, spawn.position, Quaternion.identity);
             yield return new WaitForSeconds(lead);
             if (CanSpawn) Spawn(spawn, enemyName);
         }

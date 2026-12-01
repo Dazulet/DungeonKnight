@@ -18,8 +18,8 @@ namespace DungeonKnight
         public static GameObject Spawn(GameObject prefab, Vector3 position)
         {
             if (prefab == null || !Enabled) return null;
-            live.RemoveAll(go => go == null);
-            GameObject instance = Object.Instantiate(prefab, position, Quaternion.identity);
+            live.RemoveAll(IsGone);
+            GameObject instance = Pools.Spawn(prefab, position, Quaternion.identity);
             live.Add(instance);
             return instance;
         }
@@ -27,9 +27,11 @@ namespace DungeonKnight
         static void ClearLive()
         {
             foreach (GameObject go in live)
-                if (go != null) Object.Destroy(go);
+                if (!IsGone(go)) Pools.Despawn(go);
             live.Clear();
         }
+
+        static bool IsGone(GameObject go) => go == null || !go.activeSelf;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics() => live.Clear();

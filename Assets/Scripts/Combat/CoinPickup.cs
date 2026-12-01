@@ -23,7 +23,13 @@ namespace DungeonKnight
 
         void Awake() => RefCheck.Valid(this, data, nameof(data));
 
-        void Start() => popVelocity = Random.insideUnitCircle.normalized * 2.5f;
+        void OnEnable()
+        {
+            popVelocity = Random.insideUnitCircle.normalized * 2.5f;
+            age = 0f;
+            collected = false;
+            if (body != null) body.enabled = true;
+        }
 
         void Update()
         {
@@ -44,7 +50,11 @@ namespace DungeonKnight
 
             if (body != null && age > data.lifetime - 3f)
                 body.enabled = Mathf.Repeat(age, 0.2f) > 0.1f;
-            if (age > data.lifetime) Destroy(gameObject);
+            if (age > data.lifetime)
+            {
+                collected = true;
+                Pools.Despawn(gameObject);
+            }
         }
 
         void OnTriggerEnter2D(Collider2D other)
@@ -53,9 +63,9 @@ namespace DungeonKnight
             collected = true;
             if (score != null) score.AddCoin(data != null ? data.points : 0);
             GameAudio.PlayAt(SoundId.CoinPickup, transform.position);
-            if (collectEffect != null) Instantiate(collectEffect, transform.position, Quaternion.identity);
+            Pools.Spawn(collectEffect, transform.position, Quaternion.identity);
             JuiceFx.Spawn(collectParticles, transform.position);
-            Destroy(gameObject);
+            Pools.Despawn(gameObject);
         }
     }
 }

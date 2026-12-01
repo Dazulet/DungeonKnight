@@ -61,15 +61,15 @@ namespace DungeonKnight
         {
             if (score != null && stats != null) score.AddScore(stats.scoreValue);
             Died?.Invoke(this);
-            if (deathEffect != null) Instantiate(deathEffect, transform.position, Quaternion.identity);
+            Pools.Spawn(deathEffect, transform.position, Quaternion.identity);
             JuiceFx.Spawn(deathParticles, transform.position);
             GameAudio.PlayAt(SoundId.EnemyDeath, transform.position);
             CameraShake.Impact();
             HitStop.Trigger();
             if (coinPrefab != null && stats != null && Random.value < stats.coinDropChance)
             {
-                CoinPickup coin = Instantiate(coinPrefab, transform.position, Quaternion.identity);
-                coin.Init(score, player);
+                CoinPickup coin = Pools.Spawn(coinPrefab, transform.position, Quaternion.identity);
+                if (coin != null) coin.Init(score, player);
             }
             Destroy(gameObject);
         }

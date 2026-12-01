@@ -76,7 +76,7 @@ namespace DungeonKnight.EditorTools
             BuilderUtil.Set(shoot, "visual", shootVisual);
 
             GameObject pauseOverlay = BuildPauseOverlay(canvas.transform, out Button resume, out Button restart, out Button pauseMenu,
-                out Button effects, out Button fpsToggle);
+                out Button effects, out Button fpsToggle, out Button poolToggle);
             GameObject gameOverOverlay = BuildGameOverOverlay(canvas.transform, out Text result, out Button extraLife, out Button retry,
                 out Button gameOverMenu);
 
@@ -125,6 +125,8 @@ namespace DungeonKnight.EditorTools
             BuilderUtil.Set(pause, "effectsLabel", effects.GetComponentInChildren<Text>());
             BuilderUtil.Set(pause, "fpsButton", fpsToggle);
             BuilderUtil.Set(pause, "fpsLabel", fpsToggle.GetComponentInChildren<Text>());
+            BuilderUtil.Set(pause, "poolButton", poolToggle);
+            BuilderUtil.Set(pause, "poolLabel", poolToggle.GetComponentInChildren<Text>());
             BuilderUtil.Set(pause, "gameplayControls", new[] { joystickZone.gameObject, shootZone.gameObject, pauseButton.gameObject });
 
             var gameOver = canvas.gameObject.AddComponent<GameOverPanel>();
@@ -152,7 +154,7 @@ namespace DungeonKnight.EditorTools
         }
 
         static GameObject BuildPauseOverlay(Transform canvas, out Button resume, out Button restart, out Button menu,
-            out Button effects, out Button fps)
+            out Button effects, out Button fps, out Button pool)
         {
             RectTransform panel = Overlay(canvas, "Pause Overlay", new Color(0f, 0f, 0f, 0.7f), "PAUSED", UiFactory.Gold, 840f);
             resume = UiFactory.Button(panel, "Resume Button", "RESUME", UiFactory.Center, new Vector2(0f, 150f), PauseButtonSize);
@@ -162,6 +164,8 @@ namespace DungeonKnight.EditorTools
                 ToggleButtonSize, 40);
             fps = UiFactory.Button(panel, "Fps Button", "FPS: OFF", UiFactory.Center, new Vector2(175f, -268f),
                 ToggleButtonSize, 40);
+            pool = UiFactory.Button(panel, "Pool Debug Button", "POOL: ON", UiFactory.Center, new Vector2(0f, -360f),
+                new Vector2(340f, 62f), 30);
             GameObject overlay = panel.parent.gameObject;
             overlay.SetActive(false);
             return overlay;

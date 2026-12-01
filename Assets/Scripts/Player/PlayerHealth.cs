@@ -52,7 +52,7 @@ namespace DungeonKnight
 
         void Die()
         {
-            if (deathEffect != null) Instantiate(deathEffect, transform.position, Quaternion.identity);
+            Pools.Spawn(deathEffect, transform.position, Quaternion.identity);
             if (body != null) body.enabled = false;
             foreach (var c in GetComponentsInChildren<Collider2D>()) c.enabled = false;
             Died?.Invoke();

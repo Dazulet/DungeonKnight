@@ -11,9 +11,32 @@ namespace DungeonKnight
         Vector2 direction = Vector2.right;
         int damage;
         float knockback;
+        float lifeLeft;
         bool spent;
 
         void Awake() => rb = GetComponent<Rigidbody2D>();
+
+        void OnEnable()
+        {
+            spent = false;
+            lifeLeft = float.MaxValue;
+        }
+
+        void OnDisable()
+        {
+            if (rb != null) rb.SetVelocity(Vector2.zero);
+        }
+
+        void Update()
+        {
+            if (spent) return;
+            lifeLeft -= Time.deltaTime;
+            if (lifeLeft <= 0f)
+            {
+                spent = true;
+                Pools.Despawn(gameObject);
+            }
+        }
 
         public void Launch(Vector2 dir, float speed, int boltDamage, float lifetime, float boltKnockback)
         {
@@ -23,7 +46,7 @@ namespace DungeonKnight
             float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
             transform.rotation = Quaternion.Euler(0f, 0f, angle);
             rb.SetVelocity(direction * speed);
-            Destroy(gameObject, lifetime);
+            lifeLeft = lifetime;
         }
 
         void OnTriggerEnter2D(Collider2D other)
@@ -46,8 +69,8 @@ namespace DungeonKnight
         void Break()
         {
             spent = true;
-            if (hitEffect != null) Instantiate(hitEffect, transform.position, Quaternion.identity);
-            Destroy(gameObject);
+            Pools.Spawn(hitEffect, transform.position, Quaternion.identity);
+            Pools.Despawn(gameObject);
         }
     }
 }

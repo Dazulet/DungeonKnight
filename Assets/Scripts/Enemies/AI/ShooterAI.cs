@@ -237,8 +237,8 @@ namespace DungeonKnight
             nextShotTime = Time.time + stats.shotCooldown;
             telegraph.Flash();
             PlayAttackSound(SoundId.ShooterFire, Muzzle);
-            EnemyBolt bolt = Instantiate(boltPrefab, Muzzle, Quaternion.identity);
-            bolt.Launch(aimDirection, stats.projectileSpeed, stats.attackDamage, stats.projectileRange);
+            EnemyBolt bolt = Pools.Spawn(boltPrefab, Muzzle, Quaternion.identity);
+            if (bolt != null) bolt.Launch(aimDirection, stats.projectileSpeed, stats.attackDamage, stats.projectileRange);
         }
 
         float ShotLength(Vector2 direction)

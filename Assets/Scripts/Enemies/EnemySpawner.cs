@@ -68,7 +68,7 @@ namespace DungeonKnight
 
         IEnumerator SpawnAt(GameObject prefab, Vector2 position)
         {
-            if (spawnEffect != null) Instantiate(spawnEffect, position, Quaternion.identity);
+            Pools.Spawn(spawnEffect, position, Quaternion.identity);
             yield return new WaitForSeconds(data.spawnDelay);
             if (player == null || !player.IsAlive) yield break;
 

@@ -229,7 +229,7 @@ namespace DungeonKnight
             nextAttackTime = Time.time + stats.attackCooldown;
             telegraph.Flash();
             PlayAttackSound(SoundId.PatrollerSlam, strikeCenter);
-            if (strikeEffect != null) Instantiate(strikeEffect, strikeCenter, Quaternion.identity);
+            Pools.Spawn(strikeEffect, strikeCenter, Quaternion.identity);
             if (!HasLivingTarget) return;
             if ((TargetPosition - strikeCenter).sqrMagnitude > stats.strikeRadius * stats.strikeRadius) return;
             if (!vision.HasLineOfSightNow(TargetPosition)) return;

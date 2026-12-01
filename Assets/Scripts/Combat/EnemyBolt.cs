@@ -17,6 +17,12 @@ namespace DungeonKnight
 
         public float Radius => radius;
 
+        void OnEnable()
+        {
+            launched = false;
+            spent = false;
+        }
+
         public void Launch(Vector2 launchDirection, float launchSpeed, int launchDamage, float range)
         {
             direction = launchDirection.sqrMagnitude > 0f ? launchDirection.normalized : Vector2.right;
@@ -64,8 +70,8 @@ namespace DungeonKnight
         void Break()
         {
             spent = true;
-            if (hitEffect != null) Instantiate(hitEffect, transform.position, Quaternion.identity);
-            Destroy(gameObject);
+            Pools.Spawn(hitEffect, transform.position, Quaternion.identity);
+            Pools.Despawn(gameObject);
         }
     }
 }

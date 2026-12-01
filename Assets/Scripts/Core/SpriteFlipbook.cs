@@ -3,7 +3,6 @@ using UnityEngine.UI;
 
 namespace DungeonKnight
 {
-
     public class SpriteFlipbook : MonoBehaviour
     {
         [SerializeField] Sprite[] frames;
@@ -30,6 +29,14 @@ namespace DungeonKnight
 
         bool HasFrames => frames != null && frames.Length > 0;
 
+        void OnEnable()
+        {
+            if (!destroyOnFinish) return;
+            time = 0f;
+            shownIndex = -1;
+            Show(CurrentIndex());
+        }
+
         void Update()
         {
             if (!HasFrames || fps <= 0f) return;
@@ -43,7 +50,8 @@ namespace DungeonKnight
                 }
                 else if (destroyOnFinish)
                 {
-                    Destroy(gameObject);
+                    time = 0f;
+                    Pools.Despawn(gameObject);
                     return;
                 }
             }
